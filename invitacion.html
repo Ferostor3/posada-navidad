@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Posada Navideña</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Fondos decorativos navideños -->
+    <div class="christmas-bg"></div>
+    <div class="snowflakes" id="snowflakes"></div>
+    <div class="ornaments"></div>
+    
+    <div class="container">
+        <!-- Encabezado con diseño navideño -->
+        <header class="christmas-header">
+            <div class="header-decoration">
+                <div class="holly-left">
+                    <i class="fas fa-holly-berry"></i>
+                    <i class="fas fa-holly-berry"></i>
+                    <i class="fas fa-holly-berry"></i>
+                </div>
+                <h1>¡Posada Navideña!</h1>
+                <div class="holly-right">
+                    <i class="fas fa-holly-berry"></i>
+                    <i class="fas fa-holly-berry"></i>
+                    <i class="fas fa-holly-berry"></i>
+                </div>
+            </div>
+            
+            <p class="subtitle">Una noche llena de alegría, tradición y convivencia amigable</p>
+            
+            <div class="countdown-container">
+                <div class="countdown-title">¡Faltan!</div>
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">Días</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">Horas</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">Minutos</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">Segundos</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="decoration-line">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-candy-cane"></i>
+                <i class="fas fa-gift"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            
+            <!-- Botón de control de música (oculto pero funcional) -->
+            <div class="music-control-hidden">
+                <button class="music-control-btn" id="musicToggleBtn" title="Activar/Desactivar música">
+                    <i class="fas fa-music"></i>
+                </button>
+                <div class="music-info-hidden">
+                    Música: <span id="musicStatusText">Activada</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Contenido principal -->
+        <div class="main-content">
+            <!-- Tarjeta de detalles -->
+            <div class="card christmas-card details-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-info-circle"></i> Detalles del Evento
+                    </h2>
+                    <div class="card-decoration"></div>
+                </div>
+                
+                <div class="details">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="detail-text">
+                            <strong>Fecha:</strong> 20 de Diciembre, 2025
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="detail-text">
+                            <strong>Hora:</strong> 5:00 PM en adelante
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="detail-text">
+                            <strong>Lugar:</strong> Casa de la increible Yaresita
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="detail-text">
+                            <strong>Traer:</strong> Bebida OBLIGATORIO
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="detail-text">
+                            <strong>Comida:</strong> Llevar botana para compartir
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-bahai"></i>
+                        </div>
+                        <div class="detail-text">
+                            <strong>Actividades:</strong> Kahoot y más
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="detail-text">
+                            <strong>Invitados:</strong> Amigos y cero desconectados
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <div class="detail-text">
+                            <strong>Vestimenta:</strong> Estilo navideño
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="invitation-text">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Tener ambiente y venir con las ganas de divertise y tomar con buena convivencia"</p>
+                    <i class="fas fa-quote-right"></i>
+                </div>
+                
+                <!-- Botón para confirmar asistencia vía WhatsApp -->
+                <div class="whatsapp-container">
+                    <h3 class="confirm-title">
+                        <i class="fas fa-check-circle"></i> Confirma tu Asistencia
+                    </h3>
+                    <p class="confirm-instruction">Haz clic en el botón para seleccionar cómo confirmar tu asistencia</p>
+                    
+                    <a href="#" class="whatsapp-btn" id="whatsapp-confirm-btn">
+                        <i class="fab fa-whatsapp"></i> Confirmar Asistencia
+                    </a>
+                    
+                    <div class="whatsapp-note">
+                        <i class="fas fa-info-circle"></i> Se abrirá WhatsApp para ver el grupo o enviar mensaje al anfitrión
+                    </div>
+                </div>
+                
+                <!-- SECCIÓN DE TIKTOK AGREGADA -->
+                <div class="tiktok-container">
+                    <h3 class="tiktok-title">
+                        <i class="fab fa-tiktok"></i> ¡Mira el TikTok de la Posada!
+                    </h3>
+                    <p class="tiktok-description">Un adelanto del ambiente que tendremos 🎉</p>
+                    
+                    <a href="https://vt.tiktok.com/ZSPeAQTkT/" target="_blank" class="tiktok-btn">
+                        <i class="fab fa-tiktok"></i> Ver TikTok de la Posada
+                    </a>
+                    
+                    
+                </div>
+            </div>
+            
+            <!-- Tarjeta de ubicación con mapa grande -->
+            <div class="card christmas-card location-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-map-marked-alt"></i> Ubicación
+                    </h2>
+                    <div class="card-decoration"></div>
+                </div>
+                
+                <div class="location-info">
+                    <div class="location-text">
+                        <i class="fas fa-home"></i>
+                        <p>CAMINO AL LAUREL #471, EL LAUREL, HXQ.</p>
+                    </div>
+                    
+                    <div class="location-instructions">
+                        <div class="instruction-item">
+                            <i class="fas fa-car"></i>
+                            <div>
+                                <strong>En auto:</strong> Estacionamiento disponible en la calle
+                            </div>
+                        </div>
+                        <div class="instruction-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Dudas:</strong> Contactar al anfitrión por WhatsApp
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mapa de Google Maps (MÁS GRANDE) -->
+                <div class="map-container-large">
+                    <div class="map-frame-large">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1431.3671173696994!2d-99.3657242478689!3d19.354792447253576!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d207df1db44221%3A0x29063e6fce412672!2sCam.%20%C3%81l%20Laurel%20159%2C%2052799%20El%20Laurel%2C%20M%C3%A9x.!5e0!3m2!1ses!2smx!4v1764797290441!5m2!1ses!2smx" title="Ubicación de la posada"></iframe>
+                    </div>
+                    <div class="map-overlay-large">
+                        <i class="fas fa-sleigh"></i>
+                        <span>¡Llegar es muy fácil!</span>
+                    </div>
+                </div>
+                
+                <!-- Sección de expectativas para la primera posada -->
+                <div class="first-posada-section">
+                    <div class="first-posada-header">
+                        <i class="fas fa-star"></i>
+                        <h3>¡La gran posada!</h3>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="first-posada-content">
+                        <p>Es nuestra primera posada navideña planeada pero no la ultima. 
+                        Será una noche llena de risas y muchas funas.</p>
+                        <div class="expectations">
+                            <div class="expectation-item">
+                                <i class="fas fa-heart"></i>
+                                <span>Ambiente amigable</span>
+                            </div>
+                            <div class="expectation-item">
+                                <i class="fas fa-music"></i>
+                                <span>Musica de todo tipo</span>
+                            </div>
+                            <div class="expectation-item">
+                                <i class="fas fa-wine-bottle"></i>
+                                <span>Bebida con lo recaudado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pie de página -->
+        <footer class="christmas-footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-tree"></i>
+                    <span>Posada Navideña 2025</span>
+                    <i class="fas fa-tree"></i>
+                </div>
+                <p>¡Que la alegría de la Navidad llene tu corazón de paz y felicidad!</p>
+                <p class="footer-note">Trae tu mejor espíritu navideño y ganas de divertirte</p>
+                
+                <!-- Información adicional de WhatsApp -->
+                <div class="whatsapp-footer">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Grupo de WhatsApp: "Posada Navideña 2025 🎄"</span>
+                </div>
+                
+                <!-- Botón para regresar al sobre -->
+                <div class="back-to-envelope">
+                    <a href="index.html" class="back-btn">
+                        <i class="fas fa-envelope"></i> Volver al inicio
+                    </a>
+                </div>
+            </div>
+            <div class="footer-decoration">
+                <i class="fas fa-candy-cane"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-bell"></i>
+                <i class="fas fa-snowflake"></i>
+                <i class="fas fa-candy-cane"></i>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Audio para la música de fondo (oculto) -->
+    <audio id="background-music" loop>
+        <source src="navidad.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

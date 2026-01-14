@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abrir Invitación Navideña</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Estilos específicos para la página del sobre */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mountains of Christmas', cursive;
+            background: linear-gradient(to bottom, #0b2c14 0%, #071909 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 2;
+            padding: 20px;
+            max-width: 800px;
+            width: 100%;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .title {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            color: #FFD700;
+            text-shadow: 3px 3px 0 #b22222, 6px 6px 0 rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            color: #FFD700;
+            margin-bottom: 40px;
+            font-style: italic;
+            text-shadow: 2px 2px 0 #b22222;
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+
+        /* Tarjeta navideña interactiva */
+        .card-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 50px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .card-container:hover .card-inner {
+            transform: rotateY(10deg);
+        }
+
+        .card-container.open .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #b22222 0%, #8b0000 100%);
+            border: 5px solid #FFD700;
+            border-bottom: 15px solid #FFD700;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #0b2c14 0%, #071909 100%);
+            border: 5px solid #FFD700;
+            transform: rotateY(180deg);
+        }
+
+        /* Decoración del frente */
+        .card-front::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.1) 0%, transparent 20%);
+            z-index: 0;
+        }
+
+        .card-icon {
+            font-size: clamp(4rem, 12vw, 6rem);
+            color: #FFD700;
+            margin-bottom: 20px;
+            z-index: 1;
+            animation: bounce 2s infinite;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .card-title-front {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            color: #FFD700;
+            margin-bottom: 15px;
+            z-index: 1;
+            text-shadow: 2px 2px 0 #8b0000;
+            line-height: 1.3;
+        }
+
+        .card-text-front {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: #fff;
+            z-index: 1;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+            line-height: 1.4;
+            max-width: 90%;
+        }
+
+        /* Decoración del dorso */
+        .card-back-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-back-icon {
+            font-size: clamp(5rem, 12vw, 7rem);
+            color: #FFD700;
+            margin-bottom: 25px;
+            animation: pulse 1.5s infinite;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .card-title-back {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            color: #FFD700;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 2px 2px 0 #0b2c14;
+            line-height: 1.3;
+        }
+
+        .card-text-back {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            color: #fff;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+            line-height: 1.4;
+            max-width: 90%;
+        }
+
+        .open-btn {
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            color: #b22222;
+            border: none;
+            padding: clamp(15px, 4vw, 20px) clamp(30px, 6vw, 40px);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-family: 'Mountains of Christmas', cursive;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 3px solid #b22222;
+            margin-top: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(to right, #FFA500, #FFD700);
+        }
+
+        .open-btn i {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+        }
+
+        .instructions {
+            margin-top: 40px;
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: #FFD700;
+            font-style: italic;
+            text-shadow: 1px 1px 0 #b22222;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.4;
+            padding: 0 15px;
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            text-align: center;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: #FFD700;
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 1px 1px 0 #b22222;
+            padding: 0 15px;
+        }
+
+        .decoration {
+            position: fixed;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #FFD700;
+            animation: bounce 3s infinite;
+            z-index: 0;
+        }
+
+        .decoration:nth-child(1) {
+            top: 5%;
+            left: 5%;
+        }
+
+        .decoration:nth-child(2) {
+            top: 5%;
+            right: 5%;
+        }
+
+        .decoration:nth-child(3) {
+            bottom: 10%;
+            left: 10%;
+        }
+
+        .decoration:nth-child(4) {
+            bottom: 10%;
+            right: 10%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card-inner {
+                height: 250px;
+            }
+            
+            .decoration {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card-inner {
+                height: 220px;
+            }
+            
+            .card-front, .card-back {
+                padding: 20px;
+            }
+            
+            .open-btn {
+                padding: 12px 25px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Efecto de nieve -->
+    <div class="snowflakes" id="snowflakes"></div>
+    
+    <!-- Decoraciones -->
+    <div class="decoration"><i class="fas fa-star"></i></div>
+    <div class="decoration"><i class="fas fa-candy-cane"></i></div>
+    <div class="decoration"><i class="fas fa-gift"></i></div>
+    <div class="decoration"><i class="fas fa-bell"></i></div>
+    
+    <div class="container">
+        <h1 class="title">¡Posada Navideña 2025!</h1>
+        <p class="subtitle">Una invitación especial te espera</p>
+        
+        <div class="card-container" id="cardContainer">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h2 class="card-title-front">Invitación Especial</h2>
+                    <p class="card-text-front">Toca la tarjeta para descubrir la sorpresa navideña</p>
+                </div>
+                <div class="card-back">
+                    <div class="card-back-content">
+                        <div class="card-back-icon">
+                            <i class="fas fa-holly-berry"></i>
+                        </div>
+                        <h2 class="card-title-back">¡Feliz Navidad!</h2>
+                        <p class="card-text-back">Estás invitado a nuestra posada navideña</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="open-btn" id="openBtn">
+            <i class="fas fa-envelope-open-text"></i>
+            Abrir Invitación
+        </button>
+        
+        <p class="instructions">
+            Haz clic en el botón para abrir la invitación y descubrir todos los detalles de nuestra posada navideña
+        </p>
+    </div>
+
+    <script>
+        // Crear efecto de nieve
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeCount = 50;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 10 + 5;
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                
+                // Posición inicial aleatoria
+                snowflake.style.left = `${Math.random() * 100}%`;
+                snowflake.style.top = `-${size}px`;
+                
+                // Opacidad aleatoria
+                snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+                
+                // Duración de la animación aleatoria
+                const duration = Math.random() * 10 + 10;
+                snowflake.style.animation = `fall ${duration}s linear infinite`;
+                
+                // Retraso aleatorio
+                snowflake.style.animationDelay = `${Math.random() * 5}s`;
+                
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+        
+        // Animación de la tarjeta
+        const cardContainer = document.getElementById('cardContainer');
+        const openBtn = document.getElementById('openBtn');
+        
+        cardContainer.addEventListener('click', function() {
+            this.classList.add('open');
+            
+            // Después de la animación, redirigir a la invitación
+            setTimeout(() => {
+                window.location.href = 'invitacion.html';
+            }, 1500);
+        });
+        
+        openBtn.addEventListener('click', function() {
+            cardContainer.classList.add('open');
+            
+            // Después de la animación, redirigir a la invitación
+            setTimeout(() => {
+                window.location.href = 'invitacion.html';
+            }, 1500);
+        });
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            createSnowflakes();
+            
+            // Efecto de confeti al cargar
+            setTimeout(() => {
+                createConfetti();
+            }, 1000);
+        });
+        
+        // Efecto de confeti
+        function createConfetti() {
+            const colors = ['#FFD700', '#b22222', '#0b2c14', '#FFFFFF', '#FF8C00'];
+            
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = '0';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                document.body.appendChild(confetti);
+                
+                // Animación
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 2000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+    </script>
+</body>
+</html>
